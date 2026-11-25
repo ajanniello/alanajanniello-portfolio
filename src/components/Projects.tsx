@@ -18,7 +18,7 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
       className={`${card} relative isolate border-sand-200 bg-sand-50 transition-colors duration-150 ease-(--ease-standard) hover:border-sea-300 ${revealClassName}`}
     >
       {project.images ? (
-        <ProjectCarousel images={project.images} alt={project.title} />
+        <ProjectCarousel images={project.images} />
       ) : (
         <div
           aria-hidden="true"

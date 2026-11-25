@@ -1,22 +1,17 @@
 'use client'
 
 import { useState } from 'react'
-import Image, { type StaticImageData } from 'next/image'
+import Image from 'next/image'
+import type { ProjectImage } from './projectData'
 
-export default function ProjectCarousel({
-  images,
-  alt,
-}: {
-  images: StaticImageData[]
-  alt: string
-}) {
+export default function ProjectCarousel({ images }: { images: ProjectImage[] }) {
   const [index, setIndex] = useState(0)
 
   return (
     <div className="relative mb-5 h-[236px] w-full overflow-hidden rounded-[10px]">
       <Image
-        src={images[index]}
-        alt={`${alt} screenshot ${index + 1} of ${images.length}`}
+        src={images[index].src}
+        alt={images[index].alt}
         sizes="(min-width: 768px) 380px, 80vw"
         className="h-full w-full object-cover object-top"
       />

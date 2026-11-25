@@ -104,9 +104,9 @@ export default async function CaseStudyPage({ params }: Props) {
             <div className="mx-auto grid max-w-[1088px] gap-8">
               {project.images.map((image, i) => (
                 <Image
-                  key={image.src}
-                  src={image}
-                  alt={`${project.title} screenshot ${i + 1}`}
+                  key={image.src.src}
+                  src={image.src}
+                  alt={image.alt}
                   sizes="(min-width: 1280px) 1088px, 100vw"
                   placeholder="blur"
                   priority={i === 0}

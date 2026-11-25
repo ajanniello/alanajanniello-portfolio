@@ -4,6 +4,9 @@ import accessiscanShot2 from '../../public/accessiscan2.png'
 import wavewiseShot1 from '../../public/wavewise1.png'
 import wavewiseShot2 from '../../public/wavewise2.png'
 
+// Alt text describes what the screenshot shows, for screen reader users.
+export type ProjectImage = { src: StaticImageData; alt: string }
+
 export type CaseStudySection = {
   heading: string
   paragraphs?: string[]
@@ -25,7 +28,7 @@ export type Project = {
   // Source code; shown on the case-study page when set.
   repo?: string
   // Real screenshots; falls back to the striped placeholder until one is added.
-  images?: StaticImageData[]
+  images?: ProjectImage[]
   // When set, the card links to /projects/<slug> and this content fills the page.
   caseStudy?: {
     summary: string
@@ -45,7 +48,16 @@ export const projects: Project[] = [
     tags: ['Next.js', 'TypeScript', 'Playwright', 'axe-core', 'Docker'],
     href: 'https://accessibility-audit-tcy0.onrender.com/',
     repo: 'https://github.com/ajanniello/accessibility-audit',
-    images: [accessiscanShot, accessiscanShot2],
+    images: [
+      {
+        src: accessiscanShot,
+        alt: 'AccessiScan home page: the headline "Audit any website for accessibility", a URL field with an Audit button, example sites to try (W3C, BBC News and Wikipedia), and three steps: enter a URL, run a WCAG audit, see full results.',
+      },
+      {
+        src: accessiscanShot2,
+        alt: 'AccessiScan results for starbucks.com: a score of 95 out of 100, grade A, passing WCAG 2.1 AA, with 0 critical, 0 serious, 1 moderate and 0 minor issues and 44 checks passed. The one violation, "Aside should not be contained in another landmark", is filed under Structure & Headings.',
+      },
+    ],
     caseStudy: {
       summary:
         'AccessiScan audits any public URL against WCAG 2.0 and 2.1 AA, then turns the results into a compliance score and a categorized list of violations.',
@@ -124,7 +136,16 @@ export const projects: Project[] = [
     description:
       'Real-time, location-based beach conditions and safety info. Began as a Drexel HCI course assignment and grew into a fully coded prototype.',
     tags: ['Next.js', 'TypeScript', 'Claude API', 'Leaflet'],
-    images: [wavewiseShot1, wavewiseShot2],
+    images: [
+      {
+        src: wavewiseShot1,
+        alt: 'WaveWise chat about Malibu Beach with Intermediate skill selected. The assistant advises against swimming because of a high rip current risk. Its conditions card rates the beach Dangerous: 3 ft waves every 10 seconds, 10 mph wind, UV index 8.4 and 67°F. A map beside the chat marks Malibu with a red pin.',
+      },
+      {
+        src: wavewiseShot2,
+        alt: 'WaveWise comparing Manasquan, New Jersey with Malibu, with Advanced skill selected. The assistant calls Manasquan the much safer option. Its conditions card rates it Safe, with low rip current risk, calm water, 7 mph wind and 69°F, and poor surf for every skill level. A green pin marks it on the map.',
+      },
+    ],
     caseStudy: {
       summary:
         'WaveWise is a chat assistant that answers questions about any beach using live wave, wind, tide and weather data, with safety and surf ratings tailored to your skill level.',
