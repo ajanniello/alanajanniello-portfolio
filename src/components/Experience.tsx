@@ -22,7 +22,7 @@ const experience = [
     company: 'L3Harris Technologies',
     period: '2022 – Present',
     description:
-      'Lead architecture and full-stack build of 20+ features for a tactical radio planning app, design 15+ mock-ups with the UX team, and run user sessions with U.S. Army veterans.',
+      'Lead architecture and full-stack build of 20+ features for a tactical radio planning app, design 15+ mock-ups with the UX team, and run user sessions with defense-sector end users.',
   },
   {
     role: 'M.S. Human-Computer Interaction',

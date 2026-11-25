@@ -68,11 +68,22 @@ function ProjectCard({ project, delay }: { project: Project; delay: number }) {
             rel="noopener noreferrer"
             className="relative z-10 shrink-0 text-sm font-medium"
             aria-label={`${project.title} live site`}
+            aria-describedby={
+              project.hostingNote ? `${project.slug}-hosting-note` : undefined
+            }
           >
             Live ↗
           </a>
         )}
       </div>
+      {project.href && project.hostingNote && (
+        <p
+          id={`${project.slug}-hosting-note`}
+          className="mt-2 text-right text-xs text-driftwood-500"
+        >
+          {project.hostingNote.card}
+        </p>
+      )}
     </li>
   )
 }

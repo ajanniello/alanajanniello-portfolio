@@ -86,11 +86,24 @@ export default async function CaseStudyPage({ params }: Props) {
               {project.href && (
                 <div>
                   <dt className="eyebrow mb-2 text-driftwood-500">Links</dt>
-                  <dd className="flex gap-5 text-sm font-medium">
-                    {project.href && (
-                      <a href={project.href} target="_blank" rel="noopener noreferrer">
-                        Live site ↗
-                      </a>
+                  <dd className="text-sm font-medium">
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-describedby={
+                        project.hostingNote ? 'hosting-note' : undefined
+                      }
+                    >
+                      Live site ↗
+                    </a>
+                    {project.hostingNote && (
+                      <p
+                        id="hosting-note"
+                        className="mt-1.5 text-xs font-normal leading-normal text-driftwood-500"
+                      >
+                        {project.hostingNote.page}
+                      </p>
                     )}
                   </dd>
                 </div>

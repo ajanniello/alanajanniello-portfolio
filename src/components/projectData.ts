@@ -25,6 +25,8 @@ export type Project = {
   tags: string[]
   // Live site; the "Live ↗" link only shows once this is set.
   href?: string
+  // Heads-up shown under the live link, e.g. when free hosting has a cold start.
+  hostingNote?: { card: string; page: string }
   // Source code; shown on the case-study page when set.
   repo?: string
   // Real screenshots; falls back to the striped placeholder until one is added.
@@ -47,6 +49,10 @@ export const projects: Project[] = [
       'Audits any URL against WCAG 2.0/2.1 AA and returns a compliance score with categorized violations. Containerized and deployed on Render.',
     tags: ['Next.js', 'TypeScript', 'Playwright', 'axe-core', 'Docker'],
     href: 'https://accessibility-audit-tcy0.onrender.com/',
+    hostingNote: {
+      card: 'Free hosting, so it may take ~1 min to wake up.',
+      page: "Hosted on Render's free plan, so the first load can take about a minute.",
+    },
     repo: 'https://github.com/ajanniello/accessibility-audit',
     images: [
       {
