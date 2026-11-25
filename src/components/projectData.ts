@@ -1,5 +1,6 @@
 import { type StaticImageData } from 'next/image'
 import accessiscanShot from '../../public/accessiscan.png'
+import accessiscanShot2 from '../../public/accessiscan2.png'
 import wavewiseShot1 from '../../public/wavewise1.png'
 import wavewiseShot2 from '../../public/wavewise2.png'
 
@@ -44,7 +45,7 @@ export const projects: Project[] = [
     tags: ['Next.js', 'TypeScript', 'Playwright', 'axe-core', 'Docker'],
     href: 'https://accessibility-audit-tcy0.onrender.com/',
     repo: 'https://github.com/ajanniello/accessibility-audit',
-    images: [accessiscanShot],
+    images: [accessiscanShot, accessiscanShot2],
     caseStudy: {
       summary:
         'AccessiScan audits any public URL against WCAG 2.0 and 2.1 AA, then turns the results into a compliance score and a categorized list of violations.',
