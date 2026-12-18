@@ -140,7 +140,7 @@ export const projects: Project[] = [
     kind: 'AI-powered beach safety assistant',
     description:
       'Real-time, location-based beach conditions and safety info. Began as a Drexel HCI course assignment and grew into a live app hosted on AWS.',
-    tags: ['Next.js', 'TypeScript', 'Claude API', 'Leaflet', 'AWS Amplify'],
+    tags: ['Next.js', 'TypeScript', 'Claude API', 'Leaflet', 'PostgreSQL', 'AWS Amplify'],
     href: 'https://wavewise.amplify.app/',
     images: [
       {
@@ -201,9 +201,15 @@ export const projects: Project[] = [
           ],
         },
         {
+          heading: 'Secure user accounts',
+          paragraphs: [
+            "WaveWise has secure user accounts. You sign in with your email, and your data is stored in a Postgres database on AWS, where each user's data is locked to them.",
+          ],
+        },
+        {
           heading: 'Stack & deployment',
           paragraphs: [
-            'Built with Next.js, TypeScript and Tailwind CSS. The assistant uses Claude Sonnet 4.6 through the Anthropic SDK, with tool use. Responses stream to the browser as server-sent events, and the map uses Leaflet with OpenStreetMap tiles. The app is deployed on AWS Amplify.',
+            'Built with Next.js, TypeScript and Tailwind CSS. The assistant uses Claude Sonnet 4.6 through the Anthropic SDK, with tool use. Responses stream to the browser as server-sent events, and the map uses Leaflet with OpenStreetMap tiles. User accounts use email sign-in backed by a Postgres database on AWS, and the app is deployed on AWS Amplify.',
           ],
         },
       ],
