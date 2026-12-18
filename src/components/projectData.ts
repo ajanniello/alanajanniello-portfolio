@@ -1,8 +1,7 @@
 import { type StaticImageData } from 'next/image'
 import accessiscanShot from '../../public/accessiscan.png'
 import accessiscanShot2 from '../../public/accessiscan2.png'
-import wavewiseShot1 from '../../public/wavewise1.png'
-import wavewiseShot2 from '../../public/wavewise2.png'
+import wavewiseShot from '../../public/wavewise.png'
 
 // Alt text describes what the screenshot shows, for screen reader users.
 export type ProjectImage = { src: StaticImageData; alt: string }
@@ -140,16 +139,13 @@ export const projects: Project[] = [
     title: 'WaveWise',
     kind: 'AI-powered beach safety assistant',
     description:
-      'Real-time, location-based beach conditions and safety info. Began as a Drexel HCI course assignment and grew into a fully coded prototype.',
-    tags: ['Next.js', 'TypeScript', 'Claude API', 'Leaflet'],
+      'Real-time, location-based beach conditions and safety info. Began as a Drexel HCI course assignment and grew into a live app hosted on AWS.',
+    tags: ['Next.js', 'TypeScript', 'Claude API', 'Leaflet', 'AWS Amplify'],
+    href: 'https://wavewise.amplify.app/',
     images: [
       {
-        src: wavewiseShot1,
-        alt: 'WaveWise chat about Malibu Beach with Intermediate skill selected. The assistant advises against swimming because of a high rip current risk. Its conditions card rates the beach Dangerous: 3 ft waves every 10 seconds, 10 mph wind, UV index 8.4 and 67°F. A map beside the chat marks Malibu with a red pin.',
-      },
-      {
-        src: wavewiseShot2,
-        alt: 'WaveWise comparing Manasquan, New Jersey with Malibu, with Advanced skill selected. The assistant calls Manasquan the much safer option. Its conditions card rates it Safe, with low rip current risk, calm water, 7 mph wind and 69°F, and poor surf for every skill level. A green pin marks it on the map.',
+        src: wavewiseShot,
+        alt: 'WaveWise home screen in a dark theme. On the left, the assistant introduces itself as an AI beach and surf safety assistant that pulls real-time waves, wind, tides and rip currents, above four example questions, a Beginner, Intermediate and Advanced skill selector, and a message box. On the right, a world map waits for a beach, with a legend for Safe, Caution and Dangerous. Sign In and Live Data buttons sit in the header.',
       },
     ],
     caseStudy: {
@@ -159,7 +155,7 @@ export const projects: Project[] = [
         {
           heading: 'Where it started',
           paragraphs: [
-            "WaveWise started as a design proposal in Human-AI Interaction (INFO 693), a course in my Master's in Human-Computer Interaction at Drexel University. I then built it out as a working prototype. The proposal was written around GPT-4; for the build I used Claude, with tool use to pull in live ocean data.",
+            "WaveWise started as a design proposal in Human-AI Interaction (INFO 693), a course in my Master's in Human-Computer Interaction at Drexel University. I then built it out into a working app, now live on AWS. The proposal was written around GPT-4; for the build I used Claude, with tool use to pull in live ocean data.",
           ],
         },
         {
@@ -205,9 +201,9 @@ export const projects: Project[] = [
           ],
         },
         {
-          heading: 'Stack',
+          heading: 'Stack & deployment',
           paragraphs: [
-            'Built with Next.js, TypeScript and Tailwind CSS. The assistant uses Claude Sonnet 4.6 through the Anthropic SDK, with tool use. Responses stream to the browser as server-sent events, and the map uses Leaflet with OpenStreetMap tiles.',
+            'Built with Next.js, TypeScript and Tailwind CSS. The assistant uses Claude Sonnet 4.6 through the Anthropic SDK, with tool use. Responses stream to the browser as server-sent events, and the map uses Leaflet with OpenStreetMap tiles. The app is deployed on AWS Amplify.',
           ],
         },
       ],
